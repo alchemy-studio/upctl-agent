@@ -7,6 +7,7 @@ RUN apt-get update && apt-get install -y \
     curl \
     jq \
     ca-certificates \
+    libdbus-1-3 \
     && rm -rf /var/lib/apt/lists/* \
     && curl -fsSL https://deb.nodesource.com/setup_20.x | bash - \
     && apt-get install -y nodejs \
