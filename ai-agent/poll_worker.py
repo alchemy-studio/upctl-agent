@@ -167,9 +167,9 @@ def pick_and_process():
     def sort_key(i):
         is_urgent = any(l.get("name") == "urgent" for l in i.get("labels", []))
         created = i.get("created_at", "")
-        return (0 if is_urgent else 1, created)
+        return (1 if is_urgent else 0, created)
 
-    issues.sort(key=sort_key)
+    issues.sort(key=sort_key, reverse=True)
     issue = issues[0]
     num = issue["number"]
     title = issue["title"]
