@@ -16,8 +16,8 @@ from datetime import datetime, timezone
 import requests
 
 GITEA_API_BASE = os.environ.get("GITEA_API_BASE", "http://upctl-svc:3005/api/v2/upctl/api")
-GITEA_AUTH = os.environ.get("GITEA_AUTH_HEADER", "*")
-JWT_KEY = os.environ.get("JWT_KEY", "*")
+GITEA_AUTH = os.environ["GITEA_AUTH_HEADER"]
+JWT_KEY = os.environ["JWT_KEY"]
 POLL_INTERVAL = int(os.environ.get("POLL_INTERVAL", "300"))  # 5 min
 HEADERS = {"Authorization": GITEA_AUTH, "Accept": "application/json"}
 
